@@ -1,0 +1,26 @@
+{
+  "name": "godam",
+  "version": "0.1.0",
+  "description": "Put videos, audio and images on any page Claude builds. Claude uploads your media to GoDAM, waits for processing and embeds fast, ad-free adaptive playback from the GoDAM CDN.",
+  "author": {
+    "name": "rtCamp",
+    "url": "https://godam.io"
+  },
+  "homepage": "https://godam.io",
+  "repository": "https://github.com/rtCamp/godam-plugin",
+  "license": "MIT",
+  "privacyPolicyUrl": "https://godam.io/privacy-policy/",
+  "keywords": [
+    "godam",
+    "media",
+    "video",
+    "audio",
+    "images",
+    "hls",
+    "cdn",
+    "transcription",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json"
+}
