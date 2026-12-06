@@ -27,10 +27,10 @@ No manual uploads, no copied links, no embed code.
 ## Getting started
 
 1. Install the plugin.
-2. On first use, Claude asks you to connect GoDAM. Sign in, or create an account with Google or email. Pick your organization and approve access.
+2. On first use, Claude asks you to connect GoDAM. Sign in with your existing GoDAM account, pick your organization and approve access.
 3. Ask Claude to build something with your media.
 
-**New to GoDAM?** Creating an account from the connect screen starts a free 60-day trial with no card: 20 GB storage, 20 GB bandwidth and 20 minutes of AI transcription. Upgrade on [godam.io](https://godam.io) when you need more; there is nothing to reconnect.
+**New to GoDAM?** Coming soon: create an account from the connect screen with Google or email, and start a free 60-day trial with no card (20 GB storage, 20 GB bandwidth, 20 minutes of AI transcription). Until then, create your account on [godam.io](https://godam.io) first. Upgrades happen on godam.io; there is nothing to reconnect.
 
 ### Install in Claude Code (development)
 

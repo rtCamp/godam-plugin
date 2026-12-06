@@ -27,7 +27,11 @@ Before uploading many files or a large video, check account status. If it won't 
 
 ## The free trial
 
-New accounts created from the connect screen get 60 days free, with no card: 20 GB storage, 20 GB bandwidth and 20 minutes of AI transcription. When the account status shows the trial is close to a limit or to its end, mention it once, in one line, with the upgrade link.
+Take trial details from the account status response, never from this file: report the days left and the quotas it returns. Don't promise a trial, its length or its quotas to a user unless account status shows them.
+
+The planned trial for new accounts is 60 days with no card: 20 GB storage, 20 GB bandwidth and 20 minutes of AI transcription. Sign-up from the connect screen is not live yet.
+
+When account status shows the trial is close to a limit or to its end, mention it once, in one line, with the upgrade link.
 
 ## Payment
 

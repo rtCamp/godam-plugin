@@ -8,7 +8,10 @@ description: Put images and audio on a page with GoDAM. Use when adding photos, 
 ## Images
 
 - Use the image CDN URL GoDAM returns; never inline large images as base64.
-- Always set `alt` (describe the image; use GoDAM's AI description when available), `width` and `height` (or `aspect-ratio`), and `loading="lazy"` for images below the fold.
+- Set `alt` by the image's role:
+    - **Meaningful images** (product shots, portfolio work, photos that carry content): describe what the image shows. GoDAM's AI description is a starting point when available.
+    - **Decorative images** (background textures, ornamental hero art, an image repeating nearby text): `alt=""`, so screen readers skip them.
+- Always set `width` and `height` (or `aspect-ratio`), and `loading="lazy"` for images below the fold.
 - Galleries and portfolios: a responsive grid, consistent aspect ratio per row, click to enlarge only if the user wants it.
 
 <!-- TODO: if the GoDAM CDN supports resizing or format parameters, add srcset/sizes guidance here. -->

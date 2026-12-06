@@ -38,9 +38,9 @@ Detect duration and audio from the file when you can (for example with `ffprobe`
 
 Transcoding takes time. Don't block the page on it:
 
-1. Embed the original MP4 and the poster as soon as the upload finishes.
-2. When the asset is ready, switch the source to the HLS manifest.
-3. Tell the user in one line that playback upgrades to adaptive streaming once processing finishes.
+1. As soon as the upload finishes, embed a browser-playable URL that GoDAM actually returned for the asset (for example an MP4), with the poster. If GoDAM has returned no playable URL yet (a MOV or other source browsers can't play), show the poster or a processing placeholder instead. Never point a `<video>` at a source format browsers can't play.
+2. When the asset is ready, switch to the delivery you chose above: the HLS manifest for adaptive, or the processed MP4 for progressive. Don't switch a progressive loop or hero clip to HLS.
+3. Tell the user in one line what happens when processing finishes. Mention an upgrade to adaptive streaming only when you chose HLS.
 
 ## AI features (v1.1)
 
