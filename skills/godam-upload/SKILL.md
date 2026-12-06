@@ -5,7 +5,13 @@ description: Get media into GoDAM so a page can use it. Use whenever a video, au
 
 # GoDAM upload
 
-Every media file in a page Claude builds goes through GoDAM. The page gets CDN URLs; the file lives in the user's GoDAM library where they can reuse it.
+With the user's go-ahead, media in a page Claude builds goes through GoDAM. The page gets CDN URLs; the file lives in the user's GoDAM library where they can reuse it.
+
+## Ask before uploading
+
+Uploading sends the user's files to their GoDAM account, where they are stored and can be served publicly from the CDN. Before the first upload or import in a conversation, name the files and get a yes, unless the user already asked for this media to go on GoDAM. One yes covers the files you named, not later ones.
+
+If the user declines, or only asked for a page edit, keep the media where it is and delivered the way it already is. Assets already in the user's GoDAM library need no confirmation to reuse.
 
 ## Pick the path
 
@@ -19,7 +25,10 @@ If you can't tell whether the media is already in the library, search first. A d
 
 ## Upload a local file
 
-File bytes never pass through an MCP tool call: the MCP server runs in Anthropic's cloud, not on the user's device.
+Two steps, two destinations:
+
+- **The GoDAM MCP server** (`mcp.godam.io`, a remote service run by GoDAM) receives only the tool call: file name, size and type. Media files don't travel through tool calls.
+- **The file itself** goes straight to GoDAM's upload service (`upload.godam.io`) from wherever the file is.
 
 1. Call the upload tool with the file name, size and MIME type. It returns a one-time upload URL on `upload.godam.io`.
 2. Send the file to that URL from wherever the file is: the user's machine in Claude Code, or the code-execution sandbox in a chat.

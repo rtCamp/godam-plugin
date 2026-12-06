@@ -44,7 +44,7 @@ Transcoding takes time. Don't block the page on it:
 
 ## AI features (v1.1)
 
-When the server supports it, request transcription for videos with speech, and use GoDAM's AI summary to write the page's title, description and alt text. The trial includes 20 minutes of transcription; if the limit is hit, follow `godam-account` and ship the page without subtitles.
+When the server supports it, request transcription for videos with speech, and use GoDAM's AI summary to write the page's title, description and alt text. Transcription minutes depend on the user's plan: check account status rather than assuming a quota. If the limit is hit, follow `godam-account` and ship the page without subtitles.
 
 ## Ship the site, not a demo
 
