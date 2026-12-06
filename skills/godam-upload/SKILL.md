@@ -13,6 +13,15 @@ Uploading sends the user's files to their GoDAM account, where they are stored a
 
 If the user declines, or only asked for a page edit, keep the media where it is and delivered the way it already is. Assets already in the user's GoDAM library need no confirmation to reuse.
 
+## Pick the organization
+
+A GoDAM sign-in can cover several organizations. Before the first search, import or upload in a conversation:
+
+- **One organization:** use it without asking.
+- **Several:** ask once which one this work is for, listing them by name, then use it for the rest of the conversation. Don't search every organization to guess, and don't switch organizations unless the user asks.
+- If the user names a client, brand or team that matches an organization's name, use it and say which one you picked.
+- If an organization refuses an action because of the user's role, say so in one line and offer the organizations where they have access.
+
 ## Pick the path
 
 | Where the media is | Do this |
