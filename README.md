@@ -43,9 +43,9 @@ claude --plugin-dir /path/to/godam-plugin
 | Capability | Status |
 | --- | --- |
 | OAuth sign-in to `mcp.godam.io` | Live |
-| Find and reuse library assets | Depends on MCP tool batches |
-| Import from a public URL | Depends on MCP tool batches |
-| Upload local files (`create_upload`, `wait_for_asset`) | Pending on the MCP server |
+| Find and reuse library assets (`search_media`, `list_media`) | Live |
+| Upload local files (`create_upload`) | In review on the MCP server |
+| Import from a public URL | Not available yet |
 | Sign-up and trial inside the connect flow | Pending |
 
 ## Support

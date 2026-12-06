@@ -36,28 +36,32 @@ If you can't tell whether the media is already in the library, search first. A d
 
 Two steps, two destinations:
 
-- **The GoDAM MCP server** (`mcp.godam.io`, a remote service run by GoDAM) receives only the tool call: file name, size and type. Media files don't travel through tool calls.
+- **The GoDAM MCP server** (`mcp.godam.io`, a remote service run by GoDAM) receives only the tool call: organization, title and folder. Media files don't travel through tool calls.
 - **The file itself** goes straight to GoDAM's upload service (`upload.godam.io`) from wherever the file is.
 
-1. Call the upload tool with the file name, size and MIME type. It returns a one-time upload URL on `upload.godam.io`.
-2. Send the file to that URL from wherever the file is: the user's machine in Claude Code, or the code-execution sandbox in a chat.
-3. Wait for the asset to finish processing (see `godam-video` for what to embed while it processes).
+1. Call `create_upload` with the organization, a title and optionally a folder path. It returns `upload_url`, `headers`, `form_fields` and `file_field`.
+2. POST the file as multipart form data to `upload_url`, with those headers and form fields and the file in the `file` field. Send it from wherever the file is: the user's machine in Claude Code, or the code-execution sandbox in a chat. For example:
 
-<!-- TODO: confirm tool names and arguments once the GoDAM MCP server ships the upload composite (rtCamp/godam-core#1249). Expected: create_upload, wait_for_asset. -->
+    ```bash
+    curl -sS -X POST "$UPLOAD_URL" -H "Token: $TOKEN" -H "Organization: $ORG" -F "title=$TITLE" -F "file=@intro.mp4"
+    ```
+
+3. The response's `file_informations.name` is the new media id. Poll `get_transcoding_status` with it until the status is `Transcoded`, then `get_media` returns the playback URLs (`hls_url`, `mp4_url`, `thumbnail`). See `godam-video` for what to embed while it processes.
+
+The `Token` header is a credential valid for 24 hours. Use it only for this upload: never show it to the user, write it into a file or page, or keep it for later uploads. Call `create_upload` again for the next file.
+
+Send each file once. If the upload times out or the connection drops after the file was sent, check `list_media` for it before sending it again, or you may create a duplicate.
 
 ## Import from a URL
 
-Use the import tool with the public URL. Then wait for processing as for an upload.
+The GoDAM MCP server has no import-from-URL tool yet. If the user agrees, download the file and upload it as a local file. Otherwise, say so and ask for the file.
 
 Upload the original file, not something a website already serves. A re-encoded copy loses quality that GoDAM cannot recover.
 
-<!-- TODO: confirm import tool name (expected: import_from_url). -->
 
 ## Reuse a library asset
 
-Search by the words the user used ("product demo", "intro video"). If several assets match, show the top few with title and date and ask which one. If none match, ask before uploading something new.
-
-<!-- TODO: confirm search tool name (expected: list_assets). -->
+Search by the words the user used ("product demo", "intro video") with `search_media`. For "my latest video", use `list_media` with `job_type="stream"`, sorted by `creation` descending, and compare the `created` field. If several assets match, show the top few with title and date and ask which one. If none match, ask before uploading something new.
 
 ## Name and organize
 

@@ -19,7 +19,9 @@ Never fail silently. When a GoDAM limit stops the work, say what happened in one
 
 Use the upgrade URL from the error or from the account status tool. Never invent a URL.
 
-<!-- TODO: confirm final error codes and the account status tool name (expected: get_account_status) with the MCP server. -->
+Account status comes from `get_account_overview`, `get_usage` and `get_bandwidth_usage`.
+
+<!-- TODO: confirm the final error codes with the MCP server. -->
 
 ## Check before large uploads
 
