@@ -1,6 +1,6 @@
 ---
 name: godam-video
-description: Build video into a page with GoDAM. Use when adding a video to a landing page, site, course, portfolio, blog post, artifact or app, choosing adaptive (HLS) or progressive playback, or adding subtitles and AI-generated titles to a video. Use godam-upload to get the file into GoDAM first.
+description: Build video into a page with GoDAM. Use when adding a video to a landing page, site, course, portfolio, blog post, artifact or app, choosing the GoDAM player or a background loop, or adding subtitles, chapters or a poster to a video. Use godam-upload to get the file into GoDAM first.
 ---
 
 # GoDAM video
@@ -14,37 +14,44 @@ Ask only what changes the build, and only if you weren't told:
 1. **What is the page, and what should the video do there?** A hero loop, a talk people press play on, a course lesson and a product demo need different playback.
 2. **Is the video already in their GoDAM library?** If yes, reuse it (see `godam-upload`).
 
-Do not interview the user about features. Don't ask whether they want subtitles, a poster or a title. Build what fits, then say in one line what you added.
+Do not interview the user about features. Don't ask whether they want a poster or chapters. Build what fits, then say in one line what you added. Subtitles and translations cost plan minutes or the organization's AI provider credits, so see below before running them.
 
-## Choose the delivery
+## Choose the embed
 
-| Video | Delivery |
+Call `get_embed` with the media id. It returns `embed_html`, `page_url`, `hls_url`, `mp4_url`, `thumbnail` and `public`.
+
+| Video | Use |
 | --- | --- |
-| Speech or content someone presses play to watch, about a minute or longer | Adaptive streaming (HLS) |
-| Short loop, background or hero clip, silent or music only | Progressive MP4, `autoplay muted loop playsinline` |
+| Content someone presses play to watch: a talk, demo, lesson or episode | `embed_html`: the GoDAM player in an iframe. It picks adaptive or progressive playback itself, and shows subtitles and chapters. |
+| Short loop, background or hero clip, silent or music only | A `<video autoplay muted loop playsinline>` with `mp4_url` and `thumbnail` as the poster |
+| The user wants their own player | `<video>` with `hls_url` through hls.js (native in Safari) and `mp4_url` as fallback |
+
+- Never hand-build GoDAM URLs; use what `get_embed` returns.
+- Give the iframe or video explicit `width`/`height` or an `aspect-ratio` so the page doesn't jump.
+- Use `page_url` when the user wants a link to the video rather than an embed.
+- If `public` is false, visitors can't play it: see "Public or private" in `godam-upload`.
+- If the player refuses to play on the user's site, the organization may limit embeds to allowed sites: check `list_sites` and tell the user which site to add.
 
 Detect duration and audio from the file when you can (for example with `ffprobe`) instead of asking.
-
-## Embed
-
-- Use the CDN URLs GoDAM returns: HLS manifest, MP4, thumbnail. Never hand-build CDN URLs.
-- HLS plays natively in Safari. Elsewhere, load hls.js and attach the manifest, with the MP4 as fallback.
-- Always set a poster from the GoDAM thumbnail, explicit `width`/`height` or `aspect-ratio`, and `preload="metadata"`.
-- Captions: add a `<track kind="subtitles">` when GoDAM has a transcript for the asset.
-
-<!-- TODO: if GoDAM ships an embeddable player script or iframe, make it the default here and keep the <video> + hls.js pattern as the fallback. -->
 
 ## While the video processes
 
 Transcoding takes time. Don't block the page on it:
 
-1. As soon as the upload finishes, embed a browser-playable URL that GoDAM actually returned for the asset (for example an MP4), with the poster. If GoDAM has returned no playable URL yet (a MOV or other source browsers can't play), show the poster or a processing placeholder instead. Never point a `<video>` at a source format browsers can't play.
-2. When the asset is ready, switch to the delivery you chose above: the HLS manifest for adaptive, or the processed MP4 for progressive. Don't switch a progressive loop or hero clip to HLS.
-3. Tell the user in one line what happens when processing finishes. Mention an upgrade to adaptive streaming only when you chose HLS.
+1. Poll `get_transcoding_status` until the status is `Transcoded`. While it isn't, `get_embed` may return no `mp4_url`.
+2. If the page has to ship first, show the poster or a processing placeholder where the video will go. Never point a `<video>` at a source format browsers can't play.
+3. When it's ready, call `get_embed` again and put in the embed you chose above. Tell the user in one line that the video is in.
 
-## AI features (v1.1)
+## Poster
 
-When the server supports it, request transcription for videos with speech, and use GoDAM's AI summary to write the page's title, description and alt text. Transcription minutes depend on the user's plan: check account status rather than assuming a quota. If the limit is hit, follow `godam-account` and ship the page without subtitles.
+GoDAM generates thumbnails. `list_thumbnails` shows them and which one is the poster. If the poster is a black or blurred frame, pick a clearer one with `set_thumbnail`, and say so in one line.
+
+## Subtitles, translations and chapters
+
+- **Subtitles:** for videos with speech that viewers press play on, call `generate_transcription` once per video. It uses the organization's transcription minutes, so check `get_account_overview` first and say in one line that you're adding subtitles. Track it with `get_transcription`. If minutes run out, follow `godam-account` and ship the page without subtitles.
+- **Translations:** only when the user asks. `translate_captions` bills the organization's own AI provider key. Check `list_captions` for progress.
+- **Chapters:** for long videos with clear sections, `set_chapters` adds markers to the player's timeline. Pass the full list; chapters left out are removed. `get_chapters` shows the current ones.
+- Use the transcript to write the page's title, description and alt text when the user hasn't given them.
 
 ## Ship the site, not a demo
 

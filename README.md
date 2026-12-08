@@ -44,9 +44,9 @@ claude --plugin-dir /path/to/godam-plugin
 | --- | --- |
 | OAuth sign-in to `mcp.godam.io` | Live |
 | Find and reuse library assets (`search_media`, `list_media`) | Live |
-| Upload local files (`create_upload`) | In review on the MCP server |
-| Import from a public URL | Not available yet |
-| Sign-up and trial inside the connect flow | Pending |
+| Upload local files (`create_upload`) | In review: rtCamp/godam-central-mcp#36 |
+| Single-use upload tokens, replace a file, import from a link, `get_embed`, subtitles, chapters, posters, responsive images | In review: rtCamp/godam-central-mcp#38, needs rtCamp/godam-core#2156 |
+| Sign-up and trial inside the connect flow | In review: rtCamp/godam-core#2156 |
 
 ## Support
 

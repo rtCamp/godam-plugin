@@ -9,7 +9,7 @@ With the user's go-ahead, media in a page Claude builds goes through GoDAM. The 
 
 ## Ask before uploading
 
-Uploading sends the user's files to their GoDAM account, where they are stored and can be served publicly from the CDN. Before the first upload or import in a conversation, name the files and get a yes, unless the user already asked for this media to go on GoDAM. One yes covers the files you named, not later ones.
+Uploading or importing sends the user's files to their GoDAM account. Media made public for a page can be played by anyone with the link. Before the first upload or import in a conversation, name the files and get a yes, unless the user already asked for this media to go on GoDAM. One yes covers the files you named, not later ones.
 
 If the user declines, or only asked for a page edit, keep the media where it is and delivered the way it already is. Assets already in the user's GoDAM library need no confirmation to reuse.
 
@@ -27,36 +27,43 @@ A GoDAM sign-in can cover several organizations. Before the first search, import
 | Where the media is | Do this |
 | --- | --- |
 | Already in the user's GoDAM library ("use our demo video") | Search the library and reuse the asset. Never re-upload it. |
-| A public URL | Import it from the URL. |
-| A local file, or a file attached in chat | Request a one-time upload URL, then send the file bytes to it. |
+| A public link to the file | `import_media_from_url`. GoDAM fetches it itself. |
+| A local file, or a file attached in chat | `create_upload`, then send the file to the upload service. |
+| A new version of media already on a page | `create_upload` with `replace_media_id`. The id and embed stay the same. |
 
-If you can't tell whether the media is already in the library, search first. A duplicate costs the user storage.
+If you can't tell whether the media is already in the library, search first. A duplicate costs the user storage. After an upload finishes transcoding, `find_similar_media` shows whether the same file was already there.
+
+## Public or private
+
+Media on a page anyone can open must be public. Pass `public=true` to `create_upload` or `import_media_from_url` when the media is for such a page, and tell the user in the same line where you ask before uploading. This needs an Owner, Manager or Creator role.
+
+For media already in the library, `get_embed` says whether it is public. If it isn't, ask the user, then call `move_or_edit_media` with `public=true`.
 
 ## Upload a local file
 
 Two steps, two destinations:
 
-- **The GoDAM MCP server** (`mcp.godam.io`, a remote service run by GoDAM) receives only the tool call: organization, title and folder. Media files don't travel through tool calls.
+- **The GoDAM MCP server** (`mcp.godam.io`, a remote service run by GoDAM) receives only the tool call: organization, title, folder, visibility and file size. Media files don't travel through tool calls.
 - **The file itself** goes straight to GoDAM's upload service (`upload.godam.io`) from wherever the file is.
 
-1. Call `create_upload` with the organization, a title and optionally a folder path. It returns `upload_url`, `headers`, `form_fields` and `file_field`.
-2. POST the file as multipart form data to `upload_url`, with those headers and form fields and the file in the `file` field. Send it from wherever the file is: the user's machine in Claude Code, or the code-execution sandbox in a chat. For example:
+1. Call `create_upload` with the organization, a title, `public` as decided above, `size_bytes` (the file's size) and optionally a folder path. It returns `upload_url`, `headers`, `form_fields` and `file_field`.
+2. POST the file as multipart form data to `upload_url`, with those headers and form fields and the file in the `file` field. Send it from a shell or sandbox: the user's machine in Claude Code, or the code-execution sandbox in a chat. Never from JavaScript in the page you're building: the upload service refuses it. For example:
 
     ```bash
     curl -sS -X POST "$UPLOAD_URL" -H "Token: $TOKEN" -H "Organization: $ORG" -F "title=$TITLE" -F "file=@intro.mp4"
     ```
 
-3. The response's `file_informations.name` is the new media id. Poll `get_transcoding_status` with it until the status is `Transcoded`, then `get_media` returns the playback URLs (`hls_url`, `mp4_url`, `thumbnail`). See `godam-video` for what to embed while it processes.
+3. The response's `file_informations.name` is the media id. Poll `get_transcoding_status` with it until the status is `Transcoded`, then `get_embed` returns what to put on the page. See `godam-video` for what to show while it processes.
 
-The `Token` header is a credential valid for 24 hours. Use it only for this upload: never show it to the user, write it into a file or page, or keep it for later uploads. Call `create_upload` again for the next file.
+The `Token` header works once, for this organization, for one hour. Never show it to the user or write it into a file or page. Call `create_upload` again for each file.
 
 Send each file once. If the upload times out or the connection drops after the file was sent, check `list_media` for it before sending it again, or you may create a duplicate.
 
-## Import from a URL
+## Import from a link
 
-The GoDAM MCP server has no import-from-URL tool yet. If the user agrees, download the file and upload it as a local file. Otherwise, say so and ask for the file.
+Call `import_media_from_url` with a direct link to the file, the organization, a title, `public` and optionally a folder. It returns the media `id`; poll `get_transcoding_status` with it until `Transcoded`. Links to private or internal addresses are refused. A link to a web page, not a file, won't work: ask for the file's own link or the file itself.
 
-Upload the original file, not something a website already serves. A re-encoded copy loses quality that GoDAM cannot recover.
+Import the original file, not something a website already serves. A re-encoded copy loses quality that GoDAM cannot recover.
 
 
 ## Reuse a library asset
@@ -65,10 +72,11 @@ Search by the words the user used ("product demo", "intro video") with `search_m
 
 ## Name and organize
 
-Give each upload a clear title from what the user said or the file name. Use one folder per project when the server supports folders. Don't overwrite an existing asset unless the user asks.
+Give each upload a clear title from what the user said or the file name. Put a project's media in one folder, such as the site or campaign name. Replace an existing asset's file only when the user asks.
 
 ## When something fails
 
 - Upload URL unreachable from a chat sandbox: say so plainly, and offer to import from a public link instead.
+- An import refused or failed: say why in one line and ask for the file instead.
 - A plan or storage error: follow `godam-account`.
 - Never retry an upload in a loop. Retry once after fixing the cause, then stop and tell the user.
