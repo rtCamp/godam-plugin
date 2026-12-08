@@ -30,7 +30,7 @@ No manual uploads, no copied links, no embed code.
 2. On first use, Claude asks you to connect GoDAM. Sign in with your existing GoDAM account, pick your organization and approve access.
 3. Ask Claude to build something with your media.
 
-**New to GoDAM?** Coming soon: create an account from the connect screen with Google or email, and start a free 60-day trial with no card (20 GB storage, 20 GB bandwidth, 20 minutes of AI transcription). Until then, create your account on [godam.io](https://godam.io) first. Upgrades happen on godam.io; there is nothing to reconnect.
+**New to GoDAM?** Creating an account from the connect screen, with a free 60-day trial and no card (20 GB storage, 20 GB bandwidth, 20 minutes of AI transcription), is in review in rtCamp/godam-core#2156. Until it ships, create your account on [godam.io](https://godam.io) first. Upgrades happen on godam.io; there is nothing to reconnect.
 
 ### Install in Claude Code (development)
 
