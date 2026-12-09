@@ -24,6 +24,18 @@ No manual uploads, no copied links, no embed code.
 | `skills/godam-account` | Explains plan limits in plain words and gives the upgrade link. |
 | `skills/godam-docs` | Answers GoDAM API, SDK and player questions from the GoDAM docs. |
 
+## What the plugin sends, and where
+
+The plugin has no code of its own: no scripts, hooks or local servers. It holds instructions for Claude (the skills) and the address of the GoDAM MCP server. Everything it causes to be sent goes to GoDAM:
+
+| What | Where it goes | When |
+| --- | --- | --- |
+| Tool calls: searches, titles, folder names, settings | GoDAM MCP server, `https://mcp.godam.io/mcp`, after you sign in with OAuth | Every GoDAM action Claude takes |
+| The media file you give Claude | GoDAM's upload service, `https://upload.godam.io`, sent by Claude with `curl` from your machine (Claude Code) or Claude's code-execution sandbox (chat), using an upload token that works once, for one organization, for one hour | Only for media going on a page, after Claude names the files and you say yes (unless you already asked for them to go on GoDAM) |
+| A public link to a file | GoDAM, which downloads the file itself | Only when you give Claude a link to import, with the same yes |
+
+Pages Claude builds then load the media from GoDAM's CDN. The plugin reads nothing from your conversations, memory or other files beyond the media you hand it, and it stores nothing outside your GoDAM account. What GoDAM does with your media is covered by its [privacy policy](https://godam.io/privacy-policy/).
+
 ## Getting started
 
 1. Install the plugin.
