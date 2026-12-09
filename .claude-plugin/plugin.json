@@ -1,10 +1,10 @@
 {
   "name": "godam",
   "version": "1.0.0",
-  "description": "Put videos, audio and images on any page Claude builds. Claude uploads your media to GoDAM, waits for processing and embeds fast, ad-free adaptive playback from the GoDAM CDN.",
+  "description": "Use GoDAM directly in Claude. Manage assets, transcode to adaptive bitrate streaming, and embed CDN URLs in the pages, apps and websites Claude builds.",
   "author": {
-    "name": "rtCamp",
-    "url": "https://godam.io"
+    "name": "GoDAM",
+    "email": "support@godam.io"
   },
   "homepage": "https://godam.io",
   "repository": "https://github.com/rtCamp/godam-plugin",
@@ -13,12 +13,11 @@
   "keywords": [
     "godam",
     "media",
-    "video",
-    "audio",
     "images",
-    "hls",
-    "cdn",
-    "transcription",
+    "video",
+    "transformations",
+    "asset-management",
+    "optimization",
     "mcp"
   ],
   "skills": "./skills/",
