@@ -50,7 +50,7 @@ GoDAM generates thumbnails. `list_thumbnails` shows them and which one is the po
 
 - **Subtitles:** for videos with speech that viewers press play on, call `generate_transcription` once per video. It uses the organization's transcription minutes, so check `get_account_overview` first and say in one line that you're adding subtitles. Track it with `get_transcription`. If minutes run out, follow `godam-account` and ship the page without subtitles.
 - **Translations:** only when the user asks. `translate_captions` bills the organization's own AI provider key. Check `list_captions` for progress.
-- **Chapters:** for long videos with clear sections, `set_chapters` adds markers to the player's timeline. Pass the full list; chapters left out are removed. `get_chapters` shows the current ones.
+- **Chapters:** for long videos with clear sections, `set_chapters` adds markers to the player's timeline. Pass the full list, each chapter as `{"startTime": <seconds>, "text": "<label>"}`; chapters left out are removed, and other key names clear them all. Call `get_chapters` afterwards to check they were saved.
 - Use the transcript to write the page's title, description and alt text when the user hasn't given them.
 
 ## Ship the site, not a demo

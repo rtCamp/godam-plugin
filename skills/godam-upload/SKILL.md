@@ -53,7 +53,7 @@ Two steps, two destinations:
     curl -sS -X POST "$UPLOAD_URL" -H "Token: $TOKEN" -H "Organization: $ORG" -F "title=$TITLE" -F "file=@intro.mp4"
     ```
 
-3. The response's `file_informations.name` is the media id. Poll `get_transcoding_status` with it until the status is `Transcoded`, then `get_embed` returns what to put on the page. See `godam-video` for what to show while it processes.
+3. Read the response body, not just the status code: a refused upload or replace can still return HTTP 200 with `success: false` and a message. Relay that message. Otherwise `file_informations.name` is the media id. Poll `get_transcoding_status` with it until the status is `Transcoded`, then `get_embed` returns what to put on the page. See `godam-video` for what to show while it processes.
 
 The `Token` header works once, for this organization, for one hour. Never show it to the user or write it into a file or page. Call `create_upload` again for each file.
 
