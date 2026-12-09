@@ -17,7 +17,7 @@ description: Put images and audio on a page with GoDAM. Use when adding photos, 
 
 ## Audio and podcasts
 
-- Use `embed_html` from `get_embed`: the GoDAM player for audio. If the user wants a plain player, use `<audio controls preload="metadata">` with the audio URL it returns.
+- Use `embed_html` from `get_embed`: the GoDAM player for audio. If the user wants a plain player, use `<audio controls preload="metadata">` with its `url`.
 - Show the episode title, date and duration next to the player.
 - Add the transcript below the player, collapsed, when `get_transcription` has one: it helps accessibility and search. To create one, follow the subtitles rule in `godam-video`.
 

@@ -20,5 +20,5 @@ Answer from GoDAM's published documentation, not memory. GoDAM's APIs change; qu
 ## Rules
 
 - Prefer the MCP tools over raw API calls when a tool exists: they handle sign-in and the organization for you.
-- Never ask the user to paste an API key into chat. For automated jobs (CI), point them to the `GODAM_API_KEY` environment variable.
+- Never ask the user to paste an API key into chat.
 - If the docs don't answer the question, say so and point to support at support@godam.io instead of guessing.

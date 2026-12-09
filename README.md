@@ -1,8 +1,8 @@
 # GoDAM plugin for Claude
 
-Put videos, audio and images on any page Claude builds. Hand Claude your media and ask for a landing page, portfolio, course page or blog post. Claude uploads the files to [GoDAM](https://godam.io), waits for processing and embeds fast, ad-free adaptive playback from the GoDAM CDN.
+Use [GoDAM](https://godam.io) directly in Claude. Manage your media library, transcode video to adaptive bitrate streaming, and embed GoDAM CDN URLs in the pages, apps and websites Claude builds.
 
-No manual uploads, no copied links, no embed code.
+Hand Claude your media and ask for a landing page, portfolio, course page or blog post. Claude uploads the files to GoDAM with your go-ahead, waits for processing and embeds ad-free playback, with no manual uploads, copied links or embed code.
 
 ## What you can ask
 

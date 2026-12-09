@@ -1,11 +1,11 @@
 ---
 name: godam-upload
-description: Get media into GoDAM so a page can use it. Use whenever a video, audio file or image needs to appear on a page, site, artifact, deck or app Claude is building, whether the file is local, attached in chat, at a public URL, or already in the user's GoDAM library. TRIGGER — read BEFORE putting any media file into a page, even when media is a small part of a larger task. Do not inline media as base64, commit large media to a repo, or hot-link Drive/Dropbox files.
+description: Get media into GoDAM so a page can use it. Use when the user wants their video, audio or images hosted on GoDAM, asks to upload, import or embed media with GoDAM, or asks to reuse media from their GoDAM library, whether the file is local, attached in chat, at a public URL, or already in the library.
 ---
 
 # GoDAM upload
 
-With the user's go-ahead, media in a page Claude builds goes through GoDAM. The page gets CDN URLs; the file lives in the user's GoDAM library where they can reuse it.
+When the user wants media hosted on GoDAM, it goes through GoDAM with their go-ahead. The page gets CDN URLs; the file lives in the user's GoDAM library where they can reuse it.
 
 ## Ask before uploading
 
@@ -47,10 +47,14 @@ Two steps, two destinations:
 - **The file itself** goes straight to GoDAM's upload service (`upload.godam.io`) from wherever the file is.
 
 1. Call `create_upload` with the organization, a title, `public` as decided above, `size_bytes` (the file's size) and optionally a folder path. It returns `upload_url`, `headers`, `form_fields` and `file_field`.
-2. POST the file as multipart form data to `upload_url`, with those headers and form fields and the file in the `file` field. Send it from a shell or sandbox: the user's machine in Claude Code, or the code-execution sandbox in a chat. Never from JavaScript in the page you're building: the upload service refuses it. For example:
+2. POST the file as multipart form data to `upload_url`, with every header in `headers`, every entry in `form_fields`, and the file in the `file_field` field. Leaving out a form field changes the upload: without `public`, for example, the media stays private and won't play on the page. Send it from a shell or sandbox: the user's machine in Claude Code, or the code-execution sandbox in a chat. Never from JavaScript in the page you're building: the upload service refuses it. For example:
 
     ```bash
-    curl -sS -X POST "$UPLOAD_URL" -H "Token: $TOKEN" -H "Organization: $ORG" -F "title=$TITLE" -F "file=@intro.mp4"
+    # One -H per entry in headers, one --form-string per entry in form_fields (here: title and public).
+    curl -sS -X POST "$UPLOAD_URL" \
+      -H "Token: $TOKEN" -H "Organization: $ORG" \
+      --form-string "title=$TITLE" --form-string "public=1" \
+      -F "file=@intro.mp4"
     ```
 
 3. Read the response body, not just the status code: a refused upload or replace can still return HTTP 200 with `success: false` and a message. Relay that message. Otherwise `file_informations.name` is the media id. Poll `get_transcoding_status` with it until the status is `Transcoded`, then `get_embed` returns what to put on the page. See `godam-video` for what to show while it processes.
