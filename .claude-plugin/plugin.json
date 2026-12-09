@@ -1,6 +1,6 @@
 {
   "name": "godam",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Put videos, audio and images on any page Claude builds. Claude uploads your media to GoDAM, waits for processing and embeds fast, ad-free adaptive playback from the GoDAM CDN.",
   "author": {
     "name": "rtCamp",
