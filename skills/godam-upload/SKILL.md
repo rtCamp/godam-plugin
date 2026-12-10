@@ -46,6 +46,21 @@ Two steps, two destinations:
 - **The GoDAM MCP server** (`mcp.godam.io`, a remote service run by GoDAM) receives only the tool call: organization, title, folder, visibility and file size. Media files don't travel through tool calls.
 - **The file itself** goes straight to GoDAM's upload service (`upload.godam.io`) from wherever the file is.
 
+### In a chat, check the sandbox can reach GoDAM first
+
+In claude.ai, Claude Desktop and Claude mobile, the file goes from the code-execution sandbox, which reaches only the domains its network settings allow. Before asking for the file or calling `create_upload`, check once per conversation:
+
+```bash
+curl -sS -o /dev/null -w '%{http_code}\n' https://upload.godam.io/
+```
+
+Use the upload host the GoDAM server's instructions name, if they name a different one. Any HTTP status from GoDAM, such as the 404 its bare address returns, means it is reachable. A connection or proxy error, or a 403 saying the host is not allowed, means the sandbox blocks it. Then, before trying the upload, tell the user in a few lines:
+
+- To let Claude upload for them, add `upload.godam.io` to the allowed domains under **Settings → Capabilities**. On a Team or Enterprise plan, an admin does this in the organization settings. Then ask again; if it is still blocked, start a new chat.
+- Until then, they can upload the file in GoDAM themselves and tell you its name, and you find it with `search_media`. Or they can share a public link to the file for `import_media_from_url`.
+
+Media already in the library never needs this. Claude Code needs no check: the file goes from the user's computer.
+
 1. Call `create_upload` with the organization, a title, `public` as decided above, `size_bytes` (the file's size) and optionally a folder path. It returns `upload_url`, `headers`, `form_fields` and `file_field`.
 2. POST the file as multipart form data to `upload_url`, with every header in `headers`, every entry in `form_fields`, and the file in the `file_field` field. Leaving out a form field changes the upload: without `public`, for example, the media stays private and won't play on the page. Send it from a shell or sandbox: the user's machine in Claude Code, or the code-execution sandbox in a chat. Never from JavaScript in the page you're building: the upload service refuses it. For example:
 
@@ -82,7 +97,7 @@ Give each upload a clear title from what the user said or the file name. Put a p
 
 ## When something fails
 
-- Upload URL unreachable from a chat sandbox: say so plainly, and offer to import from a public link instead.
+- Upload URL unreachable from a chat sandbox, even after the check: give the same options as in "In a chat, check the sandbox can reach GoDAM first".
 - An import refused or failed: say why in one line and ask for the file instead.
 - A plan or storage error: follow `godam-account`.
 - Never retry an upload in a loop. Retry once after fixing the cause, then stop and tell the user.
