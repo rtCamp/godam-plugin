@@ -54,7 +54,7 @@ In claude.ai, Claude Desktop and Claude mobile, the file goes from the code-exec
 curl -sS -o /dev/null -w '%{http_code}\n' https://upload.godam.io/
 ```
 
-Use the upload host the GoDAM server's instructions name, if they name a different one. Any HTTP status from GoDAM, such as the 404 its bare address returns, means it is reachable. A connection or proxy error, or a 403 saying the host is not allowed, means the sandbox blocks it. Then, before trying the upload, tell the user in a few lines:
+Any HTTP status from GoDAM, such as the 404 its bare address returns, means it is reachable. A connection or proxy error, or a 403 saying the host is not allowed, means the sandbox blocks it. Then, before trying the upload, tell the user in a few lines:
 
 - To let Claude upload for them, add `upload.godam.io` to the allowed domains under **Settings → Capabilities**. On a Team or Enterprise plan, an admin does this in the organization settings. Then ask again; if it is still blocked, start a new chat.
 - Until then, they can upload the file in GoDAM themselves and tell you its name, and you find it with `search_media`. Or they can share a public link to the file for `import_media_from_url`.
