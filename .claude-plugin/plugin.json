@@ -13,6 +13,7 @@
   "privacyPolicyUrl": "https://godam.io/privacy-policy/",
   "documentationUrl": "https://godam.io/docs/central/claude-plugin/",
   "supportUrl": "https://godam.io/contact/",
+  "termsOfServiceUrl": "https://godam.io/tos/",
   "icon": "./.claude-plugin/icon.png",
   "keywords": [
     "godam",
