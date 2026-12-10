@@ -1,5 +1,6 @@
 {
   "name": "godam",
+  "displayName": "GoDAM",
   "version": "1.0.0",
   "description": "Use GoDAM directly in Claude. Manage assets, transcode to adaptive bitrate streaming, and embed CDN URLs in the pages, apps and websites Claude builds.",
   "author": {
@@ -10,7 +11,7 @@
   "repository": "https://github.com/rtCamp/godam-plugin",
   "license": "MIT",
   "privacyPolicyUrl": "https://godam.io/privacy-policy/",
-  "documentationUrl": "https://godam.io/docs/central/central-mcp/",
+  "documentationUrl": "https://godam.io/docs/central/claude-plugin/",
   "supportUrl": "https://godam.io/contact/",
   "icon": "./.claude-plugin/icon.png",
   "keywords": [
