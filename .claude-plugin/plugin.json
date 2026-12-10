@@ -10,7 +10,7 @@
   "repository": "https://github.com/rtCamp/godam-plugin",
   "license": "MIT",
   "privacyPolicyUrl": "https://godam.io/privacy-policy/",
-  "documentationUrl": "https://godam.io/docs/",
+  "documentationUrl": "https://godam.io/docs/central/central-mcp/",
   "supportUrl": "https://godam.io/contact/",
   "icon": "./assets/icon.png",
   "keywords": [
