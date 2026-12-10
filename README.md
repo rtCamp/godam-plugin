@@ -23,6 +23,19 @@ Hand Claude your media and ask for a landing page, portfolio, course page or blo
 | `skills/godam-account` | Explains trial days, plan limits and usage in plain words, with the upgrade link. |
 | `skills/godam-docs` | Answers GoDAM API, SDK and player questions from the GoDAM docs. |
 
+## What the GoDAM server's tools can do
+
+The GoDAM MCP server gives Claude tools that act on your GoDAM account, with your own role and permissions. Besides reading your library, usage and settings, they can:
+
+- **Send:** upload your files to GoDAM, import a file from a public link, and send organization invitations by email (`invite_member`, `reinvite_member`).
+- **Publish:** make media or playlists public, so anyone with the link or the page can play them, and return embed code and CDN URLs for pages.
+- **Change:** edit titles, descriptions, folders, thumbnails, chapters and playlists; replace a media file with a new version or switch versions; re-transcode media; generate and translate subtitles.
+- **Delete:** move media to the trash (`trash_media`), and permanently delete media, media versions, folders and playlists (`delete_media`, `delete_media_version`, `delete_folder`, `delete_playlist`). Remove a playlist item or a delivery domain (`remove_domain`).
+- **Change access:** invite or remove members, change a member's role, transfer organization ownership, and leave an organization (`invite_member`, `remove_member`, `set_member_role`, `transfer_ownership`, `leave_organization`). Add and verify delivery domains.
+- **Pay:** nothing. The tools can read your plan, usage and invoices, but cannot buy, upgrade, cancel or pay. Upgrades happen on godam.io.
+
+Permanent deletes, domain removal and every access change need an explicit confirmation step before the server carries them out. The skills also ask before uploading or importing your files, and before making media public.
+
 ## What the plugin sends, and where
 
 The plugin has no code of its own: no scripts, hooks or local servers. It holds instructions for Claude (the skills) and the address of the GoDAM MCP server. Everything it causes to be sent goes to GoDAM:
