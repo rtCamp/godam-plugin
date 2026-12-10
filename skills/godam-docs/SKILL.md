@@ -11,10 +11,8 @@ Answer from GoDAM's published documentation, not memory. GoDAM's APIs change; qu
 
 | Topic | Source |
 | --- | --- |
-| Index of GoDAM pages and docs | https://godam.io/llms.txt |
 | GoDAM docs: Central, MCP connector, Claude plugin, player, analytics | https://godam.io/docs/ |
 | Product, plans, pricing | https://godam.io |
-| JavaScript SDK | `@rtcamp/godam-sdk` on npm |
 | WordPress plugin | https://github.com/rtCamp/godam |
 
 ## Rules
