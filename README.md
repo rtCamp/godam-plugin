@@ -16,7 +16,7 @@ Hand Claude your media and ask for a landing page, portfolio, course page or blo
 
 | Part | What it does |
 | --- | --- |
-| `mcp.json` | Connects Claude to the GoDAM MCP server at `https://mcp.godam.io/mcp`, with OAuth sign-in. |
+| `.mcp.json` | Connects Claude to the GoDAM MCP server at `https://mcp.godam.io/mcp`, with OAuth sign-in. |
 | `skills/godam-video` | Builds video into a page: the GoDAM player for content videos, a muted loop for backgrounds, a poster while it processes, plus subtitles, translations and chapters when asked. |
 | `skills/godam-media` | Images and audio: responsive images and audio/podcast players. |
 | `skills/godam-upload` | Gets files into GoDAM: assets already in your library, public links, or local files. Asks before uploading. |
