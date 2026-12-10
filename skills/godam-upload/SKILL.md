@@ -50,11 +50,13 @@ Two steps, two destinations:
 2. POST the file as multipart form data to `upload_url`, with every header in `headers`, every entry in `form_fields`, and the file in the `file_field` field. Leaving out a form field changes the upload: without `public`, for example, the media stays private and won't play on the page. Send it from a shell or sandbox: the user's machine in Claude Code, or the code-execution sandbox in a chat. Never from JavaScript in the page you're building: the upload service refuses it. For example:
 
     ```bash
-    # One -H per entry in headers, one --form-string per entry in form_fields (here: title and public).
-    curl -sS -X POST "$UPLOAD_URL" \
-      -H "Token: $TOKEN" -H "Organization: $ORG" \
-      --form-string "title=$TITLE" --form-string "public=1" \
-      -F "file=@intro.mp4"
+    # Copy every name and value from create_upload's response; don't add, drop or change any.
+    # One -H per entry in headers, one --form-string per entry in form_fields,
+    # and the file under the name in file_field.
+    curl -sS -X POST "<upload_url>" \
+      -H "<header name>: <header value>" \
+      --form-string "<form field name>=<form field value>" \
+      -F "<file_field>=@intro.mp4"
     ```
 
 3. Read the response body, not just the status code: a refused upload or replace can still return HTTP 200 with `success: false` and a message. Relay that message. Otherwise `file_informations.name` is the media id. Poll `get_transcoding_status` with it until the status is `Transcoded`, then `get_embed` returns what to put on the page. See `godam-video` for what to show while it processes.

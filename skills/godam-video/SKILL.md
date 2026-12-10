@@ -23,10 +23,11 @@ Call `get_embed` with the media id. It returns `embed_html`, `page_url`, `hls_ur
 | Video | Use |
 | --- | --- |
 | Content someone presses play to watch: a talk, demo, lesson or episode | `embed_html`: the GoDAM player in an iframe. It picks adaptive or progressive playback itself, and shows subtitles and chapters. |
-| Short loop, background or hero clip, silent or music only | A `<video autoplay muted loop playsinline>` with `mp4_url` and `thumbnail` as the poster |
+| Short loop, background or hero clip, silent or music only | A `<video autoplay muted loop playsinline>` with `mp4_url` and `thumbnail` as the poster, plus a visible pause button (see below) |
 | The user wants their own player | `<video>` with `hls_url` through hls.js (native in Safari) and `mp4_url` as fallback |
 
 - Never hand-build GoDAM URLs; use what `get_embed` returns.
+- A looping video must be stoppable: add a visible, keyboard-operable pause/play button with an accessible label, and when the visitor prefers reduced motion (`prefers-reduced-motion: reduce`), don't autoplay: show the poster with the play button instead.
 - Give the iframe or video explicit `width`/`height` or an `aspect-ratio` so the page doesn't jump.
 - Use `page_url` when the user wants a link to the video rather than an embed.
 - If `public` is false, visitors can't play it: see "Public or private" in `godam-upload`.
